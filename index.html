@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simulasi Tata Surya 3D interaktif yang menampilkan semua planet dengan orbit, fisika gravitasi, dan visualisasi yang menakjubkan." />
+  <meta name="keywords" content="tata surya, simulasi, 3D, planet, orbit, matahari, astronomi" />
+  <title>Simulasi Tata Surya 3D | Solar System Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.184.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.184.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-container">
+      <div class="solar-loader">
+        <div class="sun-loader"></div>
+        <div class="orbit-loader orbit-1"><div class="planet-dot"></div></div>
+        <div class="orbit-loader orbit-2"><div class="planet-dot"></div></div>
+        <div class="orbit-loader orbit-3"><div class="planet-dot"></div></div>
+      </div>
+      <h1 class="loading-title">TATA SURYA</h1>
+      <p class="loading-subtitle">Memuat simulasi...</p>
+      <div class="loading-bar">
+        <div class="loading-progress" id="loading-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main UI Overlay -->
+  <div id="ui-overlay">
+    <!-- Top Bar -->
+    <header id="top-bar">
+      <div class="logo-section">
+        <div class="logo-icon">☀</div>
+        <div class="logo-text">
+          <h1>TATA SURYA</h1>
+          <span>Simulasi Interaktif 3D</span>
+        </div>
+      </div>
+      <div class="controls-section">
+        <button id="btn-toggle-orbits" class="control-btn active" title="Tampilkan Orbit">
+          <span class="btn-icon">◎</span>
+          <span class="btn-label">Orbit</span>
+        </button>
+        <button id="btn-toggle-labels" class="control-btn active" title="Tampilkan Label">
+          <span class="btn-icon">Aa</span>
+          <span class="btn-label">Label</span>
+        </button>
+        <button id="btn-toggle-info" class="control-btn" title="Info Panel">
+          <span class="btn-icon">ℹ</span>
+          <span class="btn-label">Info</span>
+        </button>
+        <div class="speed-control">
+          <span class="speed-label">Kecepatan</span>
+          <input type="range" id="speed-slider" min="0" max="100" value="25" />
+          <span id="speed-value" class="speed-value">1x</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Planet Selector (Bottom) -->
+    <nav id="planet-selector">
+      <button class="planet-btn selected" data-planet="overview" id="btn-overview">
+        <div class="planet-preview sun-preview"></div>
+        <span>Matahari</span>
+      </button>
+      <button class="planet-btn" data-planet="mercury" id="btn-mercury">
+        <div class="planet-preview mercury-preview"></div>
+        <span>Merkurius</span>
+      </button>
+      <button class="planet-btn" data-planet="venus" id="btn-venus">
+        <div class="planet-preview venus-preview"></div>
+        <span>Venus</span>
+      </button>
+      <button class="planet-btn" data-planet="earth" id="btn-earth">
+        <div class="planet-preview earth-preview"></div>
+        <span>Bumi</span>
+      </button>
+      <button class="planet-btn" data-planet="mars" id="btn-mars">
+        <div class="planet-preview mars-preview"></div>
+        <span>Mars</span>
+      </button>
+      <button class="planet-btn" data-planet="jupiter" id="btn-jupiter">
+        <div class="planet-preview jupiter-preview"></div>
+        <span>Jupiter</span>
+      </button>
+      <button class="planet-btn" data-planet="saturn" id="btn-saturn">
+        <div class="planet-preview saturn-preview"></div>
+        <span>Saturnus</span>
+      </button>
+      <button class="planet-btn" data-planet="uranus" id="btn-uranus">
+        <div class="planet-preview uranus-preview"></div>
+        <span>Uranus</span>
+      </button>
+      <button class="planet-btn" data-planet="neptune" id="btn-neptune">
+        <div class="planet-preview neptune-preview"></div>
+        <span>Neptunus</span>
+      </button>
+      <button class="planet-btn" data-planet="pluto" id="btn-pluto">
+        <div class="planet-preview pluto-preview"></div>
+        <span>Pluto</span>
+      </button>
+    </nav>
+
+    <!-- Info Panel -->
+    <aside id="info-panel" class="hidden">
+      <button id="close-info" class="close-btn">✕</button>
+      <div class="info-header">
+        <div class="info-planet-icon" id="info-planet-icon"></div>
+        <h2 id="info-planet-name">Matahari</h2>
+        <p id="info-planet-type" class="info-type">Bintang</p>
+      </div>
+      <div class="info-stats" id="info-stats">
+        <!-- Stats dynamically populated -->
+      </div>
+      <div class="info-description">
+        <p id="info-planet-desc"></p>
+      </div>
+    </aside>
+
+    <!-- Time Display -->
+    <div id="time-display">
+      <div class="sim-time">
+        <span class="time-label">Waktu Simulasi</span>
+        <span id="sim-days" class="time-value">Hari 0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
